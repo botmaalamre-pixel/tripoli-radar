@@ -1,598 +1,571 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
-  <title>رادار طرابلس | Tripoli Radar</title>
-  <meta name="theme-color" content="#090a0d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="رادار طرابلس" />
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b12" />
+  <title>رادار طرابلس | جدول الرحلات</title>
   <style>
     :root {
-      --bg: #090a0d;
-      --panel: #111318;
-      --panel-2: #171a21;
-      --line: rgba(212, 175, 106, 0.2);
-      --gold: #d9b36c;
-      --gold-bright: #f0d399;
-      --gold-dim: rgba(217, 179, 108, 0.14);
-      --text: #f4f1ea;
-      --muted: #9ea3ae;
-      --ok: #27a86b;
-      --warn: #d49b35;
-      --danger: #d9534f;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #0d0b12;
+      --surface: #171322;
+      --surface-2: #211b31;
+      --border: rgba(218, 192, 145, 0.18);
+      --gold: #dfc088;
+      --gold-soft: rgba(223, 192, 136, 0.16);
+      --accent: #7e5bef;
+      --accent-soft: rgba(126, 91, 239, 0.22);
+      --text: #f5f2ea;
+      --muted: #a69fb5;
+      --ok: #38d399;
+      --warn: #f5b942;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
-      min-height: 100dvh;
-      overflow-x: hidden;
-    }
 
-    .app {
-      max-width: 960px;
-      margin: 0 auto;
-      padding-top: calc(var(--safe-top) + 12px);
-      padding-bottom: calc(var(--safe-bottom) + 84px);
-      padding-inline: 14px;
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1d162c 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 88px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(9, 10, 13, 0.9);
+      z-index: 20;
       backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 12px 14px;
+      background: rgba(13, 11, 18, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+    }
+
+    .topbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .brand h1 {
+    .title {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.2px;
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 11px;
-      color: var(--muted);
+      color: var(--gold);
     }
 
-    .controls-row {
+    .meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
-      align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .seg {
-      display: inline-flex;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 3px;
-    }
-    .seg button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .seg button.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-      color: #0b0c0f;
-    }
-
-    .icon-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--gold-bright);
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e7cb98, #c49d5a);
+      color: #16110a;
+      font-weight: 700;
+      border: none;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
 
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-    .kpi .label { font-size: 11px; color: var(--muted); }
-    .kpi .val { font-size: 18px; font-weight: 800; color: var(--gold-bright); margin-top: 3px; }
-
-    .banner {
+    .select-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(217, 179, 108, 0.35);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-    }
-    .banner button {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--gold-bright);
-      border-radius: 8px;
-      padding: 4px 9px;
-      cursor: pointer;
-      font-size: 11px;
+      padding: 10px 14px;
     }
 
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .radar-wrap {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .radar-svg {
-      width: 100%;
-      height: 310px;
-      display: block;
-      border-radius: 14px;
-      background: radial-gradient(circle at center, rgba(217, 179, 108, 0.12), #0a0c10 72%);
-    }
-    .plane-dot { cursor: pointer; transition: transform 0.25s ease; }
-
-    .telemetry {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .tel-box {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 10px;
-    }
-    .tel-box span { display: block; font-size: 11px; color: var(--muted); }
-    .tel-box strong { font-size: 14px; color: var(--text); }
-
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .search {
-      flex: 1;
-      min-width: 180px;
-      background: var(--panel);
-      border: 1px solid var(--line);
+    select, input[type="date"], input[type="url"] {
+      background: var(--surface-2);
       color: var(--text);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 13px;
-      outline: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      width: 100%;
     }
-    .chip {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--muted);
+
+    .scope-pill {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       font-size: 12px;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--gold-dim);
-      color: var(--gold-bright);
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #6d4aff, #4f35c7);
+      color: #fff;
+    }
+
+    .flight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flight-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .flight-card.tracked {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(223, 192, 136, 0.25) inset;
+    }
+
+    .status-col {
+      text-align: right;
+      min-width: 92px;
+    }
+
+    .time {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-chip {
+      margin-top: 4px;
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #d6c8ff;
+    }
+
+    .status-chip.live {
+      background: rgba(223, 192, 136, 0.2);
+      color: var(--gold);
+    }
+
+    .status-chip.delayed {
+      background: rgba(245, 185, 66, 0.2);
+      color: var(--warn);
+    }
+
+    .flight-main {
+      text-align: right;
+    }
+
+    .flight-code {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .airline {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .track-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .track-btn.active {
+      background: var(--gold);
+      color: #16110a;
       border-color: var(--gold);
     }
 
-    .cards { display: grid; gap: 10px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
-    }
-    .card-head {
+      padding: 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .flight-id { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
-    .badge {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .b-ok { background: rgba(39, 168, 107, 0.18); color: #6ee7b7; }
-    .b-warn { background: rgba(212, 155, 53, 0.2); color: #fcd34d; }
-    .b-board { background: rgba(217, 179, 108, 0.22); color: var(--gold-bright); }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .btn-gold {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-      color: #0b0c0f;
-    }
-    .btn-outline {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      background: var(--panel-2);
-      color: var(--gold-bright);
-    }
-
-    .settings-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-    }
-    .settings-card label { font-size: 12px; color: var(--muted); }
-    .settings-card input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 13px;
     }
 
     .bottom-nav {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 40;
-      background: rgba(11, 13, 18, 0.94);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(16, 13, 24, 0.94);
       backdrop-filter: blur(14px);
-      border-top: 1px solid var(--line);
-      padding-bottom: var(--safe-bottom);
-    }
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
     }
+
     .nav-btn {
+      border: none;
       background: transparent;
-      border: 0;
       color: var(--muted);
-      padding: 11px 6px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
+      padding: 8px;
+      border-radius: 10px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--gold-bright); }
+
+    .nav-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <h1>رادار طرابلس</h1>
-        <p id="statusSub">وضع العرض التجريبي • جاهز للتشغيل</p>
-      </div>
-      <div class="controls-row">
-        <div class="seg" role="group" aria-label="اختيار المطار">
-          <button id="btnTIP" class="active" onclick="setAirport('TIP')">TIP</button>
-          <button id="btnMJI" onclick="setAirport('MJI')">MJI</button>
-        </div>
-        <button class="icon-btn" onclick="syncNow()">تحديث</button>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1 class="title">جدول الرحلات</h1>
+      <button class="btn" id="refreshBtn" type="button">تحديث</button>
+    </div>
+    <div class="meta">
+      <span class="badge" id="sourceBadge">جاري التحميل...</span>
+      <span id="updatedLabel">--:--</span>
+      <span id="trackedCount">متابعة: 0</span>
+    </div>
+  </header>
 
-    <section class="kpi-grid">
-      <div class="kpi"><div class="label">الرحلات النشطة</div><div class="val" id="kpiTotal">0</div></div>
-      <div class="kpi"><div class="label">متأخرة</div><div class="val" id="kpiDelayed">0</div></div>
-      <div class="kpi"><div class="label">المتابَعَة</div><div class="val" id="kpiTracked">0</div></div>
-      <div class="kpi"><div class="label">الطقس / الرياح</div><div class="val" id="kpiWind">14 kt</div></div>
+  <main class="container">
+    <section id="view-schedule">
+      <div class="controls">
+        <input type="date" id="dateInput" value="2026-12-26" />
+        <button class="scope-pill" id="scopeBtn" type="button">الكل</button>
+      </div>
+
+      <div class="select-box" style="margin-bottom: 12px;">
+        <select id="airportSelect" aria-label="اختر المطار">
+          <option value="MJI">مطار معيتيقة الدولي (MJI)</option>
+          <option value="TIP">مطار طرابلس الدولي (TIP)</option>
+        </select>
+      </div>
+
+      <div class="segmented">
+        <button class="seg-btn active" id="tabDepartures" type="button">المغادرة</button>
+        <button class="seg-btn" id="tabArrivals" type="button">الوصول</button>
+      </div>
+
+      <div class="flight-list" id="flightList"></div>
     </section>
 
-    <div class="banner" id="banner" style="display:none;">
-      <span id="bannerText"></span>
-      <button onclick="document.getElementById('banner').style.display='none'">إغلاق</button>
-    </div>
+    <section id="view-tracked" style="display:none;">
+      <div class="flight-list" id="trackedList"></div>
+    </section>
 
-    <main id="view-radar" class="view active">
-      <div class="radar-wrap">
-        <svg class="radar-svg" viewBox="0 0 600 320" id="radarSvg">
-          <circle cx="300" cy="160" r="45" fill="none" stroke="rgba(217,179,108,0.22)" stroke-dasharray="4 4" />
-          <circle cx="300" cy="160" r="95" fill="none" stroke="rgba(217,179,108,0.18)" />
-          <circle cx="300" cy="160" r="145" fill="none" stroke="rgba(217,179,108,0.14)" stroke-dasharray="6 6" />
-          <line x1="120" y1="160" x2="480" y2="160" stroke="rgba(217,179,108,0.12)" />
-          <line x1="300" y1="15" x2="300" y2="305" stroke="rgba(217,179,108,0.12)" />
-          <circle cx="300" cy="160" r="6" fill="#f0d399" />
-          <text x="312" y="164" fill="#f0d399" font-size="12" font-weight="700" id="radarCenterLabel">TIP</text>
-          <g id="planesLayer"></g>
-        </svg>
-
-        <div class="telemetry">
-          <div class="tel-box"><span>الرحلة المحددة</span><strong id="telFlight">-</strong></div>
-          <div class="tel-box"><span>الارتفاع / السرعة</span><strong id="telAltSpd">-</strong></div>
-          <div class="tel-box"><span>الاتجاه / الحالة</span><strong id="telHdg">-</strong></div>
+    <section id="view-settings" style="display:none;">
+      <div class="panel">
+        <label for="apiUrlInput" style="font-size:13px; color:var(--gold); font-weight:700;">
+          رابط مصدر بيانات Worker
+        </label>
+        <input type="url" id="apiUrlInput" placeholder="https://sparkling-shadow-b6f8.botmaalamre.workers.dev" />
+        <button class="btn btn-gold" id="saveApiBtn" type="button">حفظ وربط المصدر</button>
+        <div style="font-size:12px; color:var(--muted); line-height:1.6;">
+          يتم حفظ الرابط محلياً على هذا الجهاز، وفي حال عدم توفر مفتاح AviationStack في الـ Worker يعرض الجدول المنظم تلقائياً دون انقطاع.
         </div>
       </div>
-    </main>
-
-    <main id="view-flights" class="view">
-      <div class="toolbar">
-        <input class="search" id="searchInput" type="search" placeholder="ابحث برقم الرحلة أو الوجهة أو الشركة..." oninput="renderFlights()" />
-        <button class="chip active" data-filter="ALL" onclick="setFilter('ALL', this)">الكل</button>
-        <button class="chip" data-filter="DELAYED" onclick="setFilter('DELAYED', this)">متأخرة</button>
-        <button class="chip" data-filter="BOARDING" onclick="setFilter('BOARDING', this)">صعود الركاب</button>
-      </div>
-      <div class="cards" id="flightsList"></div>
-    </main>
-
-    <main id="view-settings" class="view">
-      <div class="settings-card">
-        <label for="apiUrlInput">رابط مصدر بيانات حي (اختياري — JSON يضم مصفوفة flights)</label>
-        <input id="apiUrlInput" type="url" placeholder="https://your-worker.example.com/radar" />
-        <div class="controls-row">
-          <button class="btn-gold" onclick="saveApiUrl()">حفظ وربط المصدر الحي</button>
-          <button class="btn-outline" onclick="requestNotifPermission()">تفعيل إذن الإشعارات</button>
-        </div>
-        <p style="margin:0;font-size:12px;color:var(--muted);">
-          ملاحظة: في حال عدم إدخال رابط أو فشل الاتصال، يستمر التطبيق تلقائياً بالمحاكاة التجريبية دون توقف.
-        </p>
-      </div>
-    </main>
-  </div>
+    </section>
+  </main>
 
   <nav class="bottom-nav">
-    <div class="nav-inner">
-      <button class="nav-btn active" data-tab="radar" onclick="switchTab('radar', this)">الرادار</button>
-      <button class="nav-btn" data-tab="flights" onclick="switchTab('flights', this)">الرحلات</button>
-      <button class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">الإعدادات</button>
-    </div>
+    <button class="nav-btn active" data-view="schedule" type="button">الجدول</button>
+    <button class="nav-btn" data-view="tracked" type="button">المتابعة</button>
+    <button class="nav-btn" data-view="settings" type="button">الإعدادات</button>
   </nav>
 
   <script>
-    const SEED = {
-      TIP: [
-        { id: 'LN608', airline: 'الخطوط الليبية', route: 'TIP ← بنغازي (BEN)', time: '11:30', gate: 'B3', status: 'ON_TIME', statusText: 'في الموعد', alt: '18,400 ft', spd: '360 kt', hdg: '115°', x: 390, y: 120 },
-        { id: 'UZ214', airline: 'الأفريقية', route: 'TIP ← إسطنبول (IST)', time: '13:15', gate: 'A2', status: 'DELAYED', statusText: 'متأخرة 25 دقيقة', alt: '24,100 ft', spd: '410 kt', hdg: '028°', x: 215, y: 92 },
-        { id: 'TK662', airline: 'الخطوط التركية', route: 'TIP ← إسطنبول (IST)', time: '15:40', gate: 'A5', status: 'BOARDING', statusText: 'صعود الركاب', alt: '0 ft', spd: '0 kt', hdg: '000°', x: 300, y: 160 }
-      ],
-      MJI: [
-        { id: 'LN312', airline: 'الخطوط الليبية', route: 'MJI ← تونس (TUN)', time: '10:50', gate: '04', status: 'ON_TIME', statusText: 'في الموعد', alt: '12,200 ft', spd: '295 kt', hdg: '285°', x: 205, y: 185 },
-        { id: 'MS834', airline: 'مصر للطيران', route: 'MJI ← القاهرة (CAI)', time: '14:20', gate: '07', status: 'DELAYED', statusText: 'متأخرة 15 دقيقة', alt: '29,500 ft', spd: '435 kt', hdg: '102°', x: 425, y: 205 }
-      ]
+    const DEFAULT_WORKER_URL = 'https://sparkling-shadow-b6f8.botmaalamre.workers.dev';
+    const STORAGE_KEY_URL = 'tripoli_radar_worker_url_v2';
+    const STORAGE_KEY_TRACKED = 'tripoli_radar_tracked_v2';
+
+    const state = {
+      airport: 'MJI',
+      direction: 'departures',
+      scope: 'all',
+      date: '2026-12-26',
+      schedules: { departures: [], arrivals: [] },
+      source: 'loading',
+      updatedAt: null,
+      tracked: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKED) || '[]'))
     };
 
-    let airport = 'TIP';
-    let filter = 'ALL';
-    let selectedId = null;
-    let tracked = new Set(JSON.parse(localStorage.getItem('tripoli_tracked') || '[]'));
-    let flightsData = JSON.parse(JSON.stringify(SEED));
+    const el = {
+      dateInput: document.getElementById('dateInput'),
+      airportSelect: document.getElementById('airportSelect'),
+      scopeBtn: document.getElementById('scopeBtn'),
+      tabDepartures: document.getElementById('tabDepartures'),
+      tabArrivals: document.getElementById('tabArrivals'),
+      flightList: document.getElementById('flightList'),
+      trackedList: document.getElementById('trackedList'),
+      sourceBadge: document.getElementById('sourceBadge'),
+      updatedLabel: document.getElementById('updatedLabel'),
+      trackedCount: document.getElementById('trackedCount'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      apiUrlInput: document.getElementById('apiUrlInput'),
+      saveApiBtn: document.getElementById('saveApiBtn')
+    };
 
-    function setAirport(code) {
-      airport = code;
-      document.getElementById('btnTIP').classList.toggle('active', code === 'TIP');
-      document.getElementById('btnMJI').classList.toggle('active', code === 'MJI');
-      document.getElementById('radarCenterLabel').textContent = code;
-      selectedId = (flightsData[code][0] && flightsData[code][0].id) || null;
-      renderAll();
+    function getWorkerUrl() {
+      const saved = (localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_WORKER_URL).trim();
+      return saved.replace(/\/+$/, '');
     }
 
-    function setFilter(next, el) {
-      filter = next;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      renderFlights();
-    }
-
-    function switchTab(tab, el) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    function showBanner(msg) {
-      const b = document.getElementById('banner');
-      document.getElementById('bannerText').textContent = msg;
-      b.style.display = 'flex';
-    }
-
-    async function requestNotifPermission() {
-      if (!('Notification' in window)) return showBanner('المتصفح لا يدعم الإشعارات المحلية.');
-      const res = await Notification.requestPermission();
-      showBanner(res === 'granted' ? 'تم تفعيل إشعارات رادار طرابلس.' : 'لم يتم منح إذن الإشعارات.');
-    }
-
-    function pushFlightNotification(f, isTracking) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      new Notification('رادار طرابلس', {
-        body: isTracking ? `متابعة نشطة للرحلة ${f.id} (${f.statusText})` : `تم إيقاف متابعة الرحلة ${f.id}`,
-        tag: `flight-${f.id}`,
-        renotify: true
-      });
+    function saveTracked() {
+      localStorage.setItem(STORAGE_KEY_TRACKED, JSON.stringify([...state.tracked]));
+      el.trackedCount.textContent = `متابعة: ${state.tracked.size}`;
     }
 
     function toggleTrack(id) {
-      const list = flightsData[airport];
-      const f = list.find(x => x.id === id);
-      if (!f) return;
-      const nowTracked = !tracked.has(id);
-      if (nowTracked) tracked.add(id); else tracked.delete(id);
-      localStorage.setItem('tripoli_tracked', JSON.stringify([...tracked]));
-      showBanner(nowTracked ? `تم تفعيل تنبيهات الرحلة ${id}` : `تم إيقاف متابعة الرحلة ${id}`);
-      pushFlightNotification(f, nowTracked);
-      renderAll();
+      if (state.tracked.has(id)) state.tracked.delete(id);
+      else state.tracked.add(id);
+      saveTracked();
+      renderFlights();
+      renderTracked();
     }
 
-    function saveApiUrl() {
-      const val = document.getElementById('apiUrlInput').value.trim();
-      localStorage.setItem('tripoli_api_url', val);
-      syncNow();
+    function scopeLabel(scope) {
+      if (scope === 'all') return 'الكل';
+      if (scope === 'international') return 'دولي';
+      return 'داخلي';
     }
 
-    async function syncNow() {
-      const url = localStorage.getItem('tripoli_api_url') || '';
-      if (!url) {
-        simulateTick();
-        document.getElementById('statusSub').textContent = 'وضع العرض التجريبي • آخر تحديث الآن';
-        return;
-      }
-      try {
-        const res = await fetch(url, { cache: 'no-store' });
-        const json = await res.json();
-        if (json && json.flights) {
-          flightsData = json.flights;
-          document.getElementById('statusSub').textContent = 'متصل بمصدر حي • تم التحديث';
-          renderAll();
-          return;
-        }
-      } catch (_) {}
-      simulateTick();
-      document.getElementById('statusSub').textContent = 'تعذر المصدر الحي • احتياطي تجريبي';
+    function nextScope(scope) {
+      if (scope === 'all') return 'international';
+      if (scope === 'international') return 'domestic';
+      return 'all';
     }
 
-    function simulateTick() {
-      flightsData[airport].forEach(f => {
-        if (f.alt !== '0 ft') {
-          const delta = (Math.random() - 0.5) * 14;
-          f.x = Math.max(85, Math.min(515, f.x + delta));
-          f.y = Math.max(45, Math.min(275, f.y + (Math.random() - 0.5) * 8));
-        }
-      });
-      renderAll();
+    function statusClass(status) {
+      if (status === 'LIVE') return 'status-chip live';
+      if (status === 'DELAYED') return 'status-chip delayed';
+      return 'status-chip';
     }
 
-    function renderRadar() {
-      const layer = document.getElementById('planesLayer');
-      const list = flightsData[airport];
-      if (!selectedId && list[0]) selectedId = list[0].id;
-      layer.innerHTML = list.map(f => {
-        const active = f.id === selectedId;
-        const fill = f.status === 'DELAYED' ? '#f59e0b' : '#f0d399';
-        return `
-          <g class="plane-dot" onclick="selectedId='${f.id}';renderRadar();">
-            <circle cx="${f.x}" cy="${f.y}" r="${active ? 10 : 6}" fill="${fill}" fill-opacity="${active ? 0.35 : 0.18}" />
-            <circle cx="${f.x}" cy="${f.y}" r="4.5" fill="${fill}" />
-            <text x="${f.x + 8}" y="${f.y - 6}" fill="#f4f1ea" font-size="11" font-weight="700">${f.id}</text>
-          </g>
-        `;
-      }).join('');
-
-      const sel = list.find(x => x.id === selectedId) || list[0];
-      if (sel) {
-        document.getElementById('telFlight').textContent = sel.id;
-        document.getElementById('telAltSpd').textContent = `${sel.alt} • ${sel.spd}`;
-        document.getElementById('telHdg').textContent = `${sel.hdg} • ${sel.statusText}`;
-      }
+    function cardHtml(item) {
+      const isTracked = state.tracked.has(item.id);
+      const arrow = item.direction === 'inbound' ? '←' : '→';
+      return `
+        <article class="flight-card ${isTracked ? 'tracked' : ''}">
+          <div class="status-col">
+            <div class="time">${item.time || '--:--'}</div>
+            <div class="${statusClass(item.status)}">${item.statusText || 'في الموعد'}</div>
+          </div>
+          <div class="flight-main">
+            <div class="flight-code">${item.id} ${arrow} ${item.route}</div>
+            <div class="airline">${item.airline} · ${item.scope === 'domestic' ? 'داخلي' : 'دولي'}</div>
+          </div>
+          <button class="track-btn ${isTracked ? 'active' : ''}" type="button" data-track="${item.id}">
+            ${isTracked ? '✓ متابع' : '+ تتبع'}
+          </button>
+        </article>
+      `;
     }
 
     function renderFlights() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const list = flightsData[airport].filter(f => {
-        const matchFilter = filter === 'ALL' || f.status === filter;
-        const matchQ = !q || `${f.id} ${f.airline} ${f.route}`.toLowerCase().includes(q);
-        return matchFilter && matchQ;
+      const list = (state.schedules[state.direction] || []).filter((item) => {
+        if (state.scope === 'all') return true;
+        return item.scope === state.scope;
       });
 
-      const container = document.getElementById('flightsList');
-      container.innerHTML = list.map(f => {
-        const isT = tracked.has(f.id);
-        const badgeClass = f.status === 'DELAYED' ? 'b-warn' : f.status === 'BOARDING' ? 'b-board' : 'b-ok';
-        return `
-          <article class="card">
-            <div class="card-head">
-              <div class="flight-id">${f.id} • ${f.airline}</div>
-              <span class="badge ${badgeClass}">${f.statusText}</span>
-            </div>
-            <div class="meta">
-              <span>${f.route}</span>
-              <span>الإقلاع: ${f.time}</span>
-              <span>البوابة: ${f.gate}</span>
-              <span>${isT ? 'متابَع' : 'غير متابَع'}</span>
-            </div>
-            <button class="${isT ? 'btn-outline' : 'btn-gold'}" onclick="toggleTrack('${f.id}')">
-              ${isT ? 'متابَع (إيقاف التنبيه)' : 'متابعة الرحلة'}
-            </button>
-          </article>
-        `;
-      }).join('') || '<div class="card">لا توجد رحلات مطابقة.</div>';
+      if (!list.length) {
+        el.flightList.innerHTML = '<div class="empty">لا توجد رحلات مطابقة للفلتر الحالي.</div>';
+        return;
+      }
+
+      el.flightList.innerHTML = list.map(cardHtml).join('');
     }
 
-    function renderKpis() {
-      const list = flightsData[airport];
-      document.getElementById('kpiTotal').textContent = list.length;
-      document.getElementById('kpiDelayed').textContent = list.filter(f => f.status === 'DELAYED').length;
-      document.getElementById('kpiTracked').textContent = list.filter(f => tracked.has(f.id)).length;
-      document.getElementById('kpiWind').textContent = airport === 'TIP' ? '14 kt' : '11 kt';
+    function renderTracked() {
+      const all = [
+        ...(state.schedules.departures || []),
+        ...(state.schedules.arrivals || [])
+      ];
+      const matched = all.filter((item) => state.tracked.has(item.id));
+
+      if (!matched.length) {
+        el.trackedList.innerHTML = '<div class="empty">لم تقم بتتبع أي رحلة بعد. اضغط «+ تتبع» على أي رحلة في الجدول.</div>';
+        return;
+      }
+
+      el.trackedList.innerHTML = matched.map(cardHtml).join('');
     }
 
-    function renderAll() {
-      renderKpis();
-      renderRadar();
+    async function loadSchedule() {
+      el.sourceBadge.textContent = 'جاري التحديث...';
+      const baseUrl = getWorkerUrl();
+      const url = `${baseUrl}/?airport=${encodeURIComponent(state.airport)}&date=${encodeURIComponent(state.date)}`;
+
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        state.schedules = data.schedules || { departures: [], arrivals: [] };
+        state.source = data.source || 'fallback';
+        state.updatedAt = data.updatedAt || new Date().toISOString();
+
+        el.sourceBadge.textContent =
+          state.source === 'aviationstack-live' ? 'مباشر • AviationStack' : 'جدول منظم • احتياطي';
+        el.updatedLabel.textContent = new Date(state.updatedAt).toLocaleTimeString('ar-LY', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (err) {
+        el.sourceBadge.textContent = 'تعذر الاتصال بالخادم';
+      }
+
       renderFlights();
+      renderTracked();
     }
 
-    document.getElementById('apiUrlInput').value = localStorage.getItem('tripoli_api_url') || '';
-    selectedId = SEED.TIP[0].id;
-    renderAll();
-    setInterval(simulateTick, 4500);
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('view-schedule').style.display = view === 'schedule' ? '' : 'none';
+        document.getElementById('view-tracked').style.display = view === 'tracked' ? '' : 'none';
+        document.getElementById('view-settings').style.display = view === 'settings' ? '' : 'none';
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const trackBtn = e.target.closest('[data-track]');
+      if (trackBtn) toggleTrack(trackBtn.dataset.track);
+    });
+
+    el.tabDepartures.addEventListener('click', () => {
+      state.direction = 'departures';
+      el.tabDepartures.classList.add('active');
+      el.tabArrivals.classList.remove('active');
+      renderFlights();
+    });
+
+    el.tabArrivals.addEventListener('click', () => {
+      state.direction = 'arrivals';
+      el.tabArrivals.classList.add('active');
+      el.tabDepartures.classList.remove('active');
+      renderFlights();
+    });
+
+    el.airportSelect.addEventListener('change', (e) => {
+      state.airport = e.target.value;
+      loadSchedule();
+    });
+
+    el.dateInput.addEventListener('change', (e) => {
+      state.date = e.target.value || '2026-12-26';
+      loadSchedule();
+    });
+
+    el.scopeBtn.addEventListener('click', () => {
+      state.scope = nextScope(state.scope);
+      el.scopeBtn.textContent = scopeLabel(state.scope);
+      renderFlights();
+    });
+
+    el.refreshBtn.addEventListener('click', loadSchedule);
+
+    el.saveApiBtn.addEventListener('click', () => {
+      const val = el.apiUrlInput.value.trim();
+      if (val) localStorage.setItem(STORAGE_KEY_URL, val);
+      else localStorage.removeItem(STORAGE_KEY_URL);
+      loadSchedule();
+    });
+
+    el.apiUrlInput.value = getWorkerUrl();
+    saveTracked();
+    loadSchedule();
   </script>
 </body>
 </html>
