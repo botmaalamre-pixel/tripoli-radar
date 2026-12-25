@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>رادار طرابلس | Tripoli Radar</title>
+  <style>
+    :root {
+      --bg: #0B0C10;
+      --card: #14161D;
+      --card-2: #1B1E28;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #F5F6FA;
+      --muted: #9AA1B2;
+      --ok: #22C55E;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #181B24 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 12, 16, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 16px; letter-spacing: 0.2px; color: var(--gold); }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .airport-switch {
+      display: flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 3px;
+    }
+    .airport-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .airport-switch button.active {
+      background: var(--gold); color: #0B0C10;
+    }
+    main { padding: 16px; max-width: 720px; margin: 0 auto; }
+    .banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      display: none; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
+    }
+    .banner.show { display: flex; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .flight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .flight-code { font-size: 16px; font-weight: 800; color: var(--gold); }
+    .badge {
+      font-size: 11px; padding: 4px 9px; border-radius: 999px; font-weight: 700;
+      background: rgba(34, 197, 94, 0.14); color: var(--ok);
+    }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .route { font-size: 14px; margin-bottom: 6px; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      flex: 1; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+      background: var(--card-2); color: var(--text);
+    }
+    .btn.primary { background: var(--gold); color: #0B0C10; border-color: transparent; }
+    .btn.following { background: rgba(212, 175, 55, 0.16); color: var(--gold); border-color: var(--gold); }
+    .radar-box {
+      position: relative; height: 290px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle, rgba(212,175,55,0.18) 1px, transparent 1px),
+        radial-gradient(circle, rgba(212,175,55,0.12) 0 80px, transparent 81px),
+        radial-gradient(circle, rgba(212,175,55,0.08) 0 150px, transparent 151px),
+        #0D1017;
+      background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+      background-position: center;
+    }
+    .plane {
+      position: absolute; transform: translate(-50%, -50%);
+      background: var(--gold); color: #0B0C10; font-size: 11px; font-weight: 800;
+      padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(11, 12, 16, 0.92); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(2, 1fr); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav.bottom button {
+      background: transparent; border: 0; color: var(--muted);
+      font-weight: 700; font-size: 13px; padding: 8px; cursor: pointer;
+    }
+    nav.bottom button.active { color: var(--gold); }
+    .small { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>رادار طرابلس</strong>
+      <span id="statusLabel">وضع العرض التجريبي • جاهز للتثبيت</span>
+    </div>
+    <div class="airport-switch">
+      <button id="btnTIP" class="active" onclick="setAirport('TIP')">TIP</button>
+      <button id="btnMJI" onclick="setAirport('MJI')">MJI</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alertBanner" class="banner">
+      <span id="alertText"></span>
+      <button class="btn" style="flex:0 0 auto;padding:6px 10px" onclick="hideBanner()">إغلاق</button>
+    </div>
+
+    <section id="tab-flights" class="tab-section active">
+      <div id="flightsList"></div>
+    </section>
+
+    <section id="tab-radar" class="tab-section">
+      <div class="card">
+        <div class="flight-top">
+          <strong style="color:var(--gold)">الرادار الجوي المباشر</strong>
+          <button class="btn" style="flex:0 0 auto;padding:6px 12px" onclick="simulateDelayTest()">اختبار تنبيه تأخير</button>
+        </div>
+        <p class="small">يعرض حركة تقريبية حول طرابلس حتى يتم ربط وسيط Cloudflare Worker للبيانات الحية.</p>
+        <div class="radar-box" id="radarBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button id="nav-flights" class="active" onclick="switchTab('flights')">الرحلات</button>
+    <button id="nav-radar" onclick="switchTab('radar')">الرادار</button>
+  </nav>
+
+  <script>
+    const FLIGHTS = {
+      TIP: [
+        { id: "LN608", airline: "الخطوط الليبية", to: "بنغازي (BEN)", time: "11:30", gate: "B3", status: "في الموعد", delayed: false },
+        { id: "UZ214", airline: "الأفريقية", to: "إسطنبول (IST)", time: "13:15", gate: "A2", status: "متأخرة 25 دقيقة", delayed: true },
+        { id: "TK662", airline: "الخطوط التركية", to: "إسطنبول (IST)", time: "15:40", gate: "A5", status: "صعود الركاب", delayed: false }
+      ],
+      MJI: [
+        { id: "LN312", airline: "الخطوط الليبية", to: "تونس (TUN)", time: "10:50", gate: "04", status: "في الموعد", delayed: false },
+        { id: "MS834", airline: "مصر للطيران", to: "القاهرة (CAI)", time: "14:20", gate: "07", status: "متأخرة 15 دقيقة", delayed: true }
+      ]
+    };
+
+    const PLANES = [
+      { code: "LN608", top: "38%", left: "54%" },
+      { code: "TK662", top: "24%", left: "72%" },
+      { code: "UZ214", top: "63%", left: "34%" }
+    ];
+
+    let currentAirport = "TIP";
+    let followed = JSON.parse(localStorage.getItem("followedFlights") || "[]");
+
+    function setAirport(code) {
+      currentAirport = code;
+      document.getElementById("btnTIP").classList.toggle("active", code === "TIP");
+      document.getElementById("btnMJI").classList.toggle("active", code === "MJI");
+      renderFlights();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.getElementById("nav-flights").classList.toggle("active", tab === "flights");
+      document.getElementById("nav-radar").classList.toggle("active", tab === "radar");
+      if (tab === "radar") renderRadar();
+    }
+
+    function showBanner(msg) {
+      document.getElementById("alertText").textContent = msg;
+      document.getElementById("alertBanner").classList.add("show");
+    }
+
+    function hideBanner() {
+      document.getElementById("alertBanner").classList.remove("show");
+    }
+
+    async function toggleFollow(flightId) {
+      const idx = followed.indexOf(flightId);
+      if (idx >= 0) {
+        followed.splice(idx, 1);
+        localStorage.setItem("followedFlights", JSON.stringify(followed));
+        showBanner("تم إيقاف متابعة الرحلة " + flightId);
+      } else {
+        followed.push(flightId);
+        localStorage.setItem("followedFlights", JSON.stringify(followed));
+        if ("Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch (_) {}
+        }
+        showBanner("تم تفعيل تنبيهات التأخير والبوابة للرحلة " + flightId);
+        if ("Notification" in window && Notification.permission === "granted") {
+          try { new Notification("رادار طرابلس", { body: "أنت الآن تتابع الرحلة " + flightId }); } catch (_) {}
+        }
+      }
+      renderFlights();
+    }
+
+    function simulateDelayTest() {
+      const target = followed[0] || "UZ214";
+      const msg = "تنبيه تأخير: الرحلة " + target + " تأخرت 25 دقيقة في مطار " + currentAirport;
+      showBanner(msg);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("رادار طرابلس", { body: msg }); } catch (_) {}
+      }
+    }
+
+    function renderFlights() {
+      const list = document.getElementById("flightsList");
+      const items = FLIGHTS[currentAirport] || [];
+      list.innerHTML = items.map(f => {
+        const isFollowed = followed.includes(f.id);
+        return `
+          <div class="card">
+            <div class="flight-top">
+              <span class="flight-code">${f.id} • ${f.airline}</span>
+              <span class="badge ${f.delayed ? "warn" : ""}">${f.status}</span>
+            </div>
+            <div class="route">${currentAirport} ← ${f.to}</div>
+            <div class="meta">
+              <span>الإقلاع: ${f.time}</span>
+              <span>البوابة: ${f.gate}</span>
+              <span>${isFollowed ? "متابَع" : "غير متابَع"}</span>
+            </div>
+            <div class="actions">
+              <button class="btn primary ${isFollowed ? "following" : ""}" onclick="toggleFollow('${f.id}')">
+                ${isFollowed ? "متابَع (إيقاف التنبيه)" : "متابعة الرحلة"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRadar() {
+      const box = document.getElementById("radarBox");
+      box.innerHTML = PLANES.map(p => `<div class="plane" style="top:${p.top};left:${p.left}">✈ ${p.code}</div>`).join("");
+    }
+
+    renderFlights();
+    renderRadar();
+  </script>
+</body>
+</html>
